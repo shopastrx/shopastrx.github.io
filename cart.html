@@ -253,6 +253,26 @@
         font-size: 13px;
         font-weight: 700;
       }
+      .whatsapp-link {
+        display: inline-block;
+        margin-top: 12px;
+        color: #1f7a4d;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .delivery-confirmation {
+        margin-top: 14px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .delivery-confirmation label {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .delivery-confirmation input {
+        margin-top: 2px;
+      }
       [hidden] {
         display: none !important;
       }
@@ -330,10 +350,6 @@
           <div id="internationalDestinationFields" hidden>
             <label class="field-label" for="internationalCountry">DELIVERY COUNTRY</label>
             <input class="field" id="internationalCountry" type="text" autocomplete="country-name" placeholder="Country" />
-            <label class="field-label" for="internationalZone">INTERNATIONAL SHIPPING ZONE</label>
-            <select class="field" id="internationalZone">
-              <option value="">Select shipping zone</option>
-            </select>
             <label class="field-label" for="displayCurrency">DISPLAY CURRENCY</label>
             <select class="field" id="displayCurrency">
               <option value="USD">US Dollar (USD)</option>
@@ -358,15 +374,23 @@
           <label class="field-label" for="deliveryAddress">DELIVERY ADDRESS</label>
           <textarea class="field" id="deliveryAddress" autocomplete="street-address" placeholder="Street, area, city" required></textarea>
 
-          <p class="rate-note" id="shippingRatesNotice">
-            Abuja fees are estimates from Dawaki, not live Bolt fares. Other Nigerian state fees are terminal-pickup estimates, not live GIG quotes. International fees are estimates. Confirm the final delivery charge before dispatch.
-          </p>
+          <div class="delivery-confirmation" id="confirmedFeeField" hidden>
+            <label class="field-label" for="confirmedDeliveryFee">CONFIRMED DELIVERY FEE (NGN)</label>
+            <input class="field" id="confirmedDeliveryFee" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter the fee confirmed on WhatsApp" />
+          </div>
           <p class="checkout-note">
-            Foreign-currency totals are approximate conversions for display only. Payment is collected in NGN; the Paystack payment page cannot prefill or enforce the amount, so enter the NGN total shown above, including delivery.
+            Delivery fees are confirmed personally on WhatsApp. Enter the exact fee ASTRX gives you below, then confirm it before paying. Foreign-currency totals are approximate display conversions only.
           </p>
-          <button class="checkout-btn" id="checkoutBtn" type="submit">CHECKOUT</button>
+          <button class="checkout-btn" id="checkoutBtn" type="submit">SEND ORDER &amp; CONFIRM FEE</button>
           <p class="status" id="checkoutStatus" role="status" aria-live="polite"></p>
-          <a class="paystack-link" id="paystackLink" href="https://paystack.shop/pay/astrx" hidden>Continue to Paystack →</a>
+          <a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener" hidden>Confirm delivery fee on WhatsApp →</a>
+          <div class="delivery-confirmation" id="deliveryConfirmation" hidden>
+            <label>
+              <input type="checkbox" id="deliveryFeeConfirmed" />
+              <span>I confirmed the exact delivery fee and final Paystack amount with ASTRX on WhatsApp.</span>
+            </label>
+          </div>
+          <a class="paystack-link" id="paystackLink" href="https://paystack.shop/pay/astrx" target="_blank" rel="noopener" hidden>Continue to Paystack →</a>
         </form>
       </div>
     </main>
